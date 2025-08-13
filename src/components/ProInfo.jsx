@@ -43,9 +43,9 @@ export default function ProInfo({
       PersonProInfo[currentIndex].endYear < 1960 ||
       PersonProInfo[currentIndex].endYear > 2025
     ) {
-      if (!isCurrentlyStudying) {
+      if (!isCurrentlyWorking) {
         const message = "Please give a year between 1960 and 2025";
-        console.log(isCurrentlyStudying);
+        console.log(isCurrentlyWorking);
         document.querySelector(".endYear").setCustomValidity(message);
         document.querySelector(".endYear").reportValidity();
         isValid = false;

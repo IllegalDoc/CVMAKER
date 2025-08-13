@@ -66,15 +66,14 @@ export default function CvApp() {
           }))
         }
       />
-      {/* <Geninfo
+      <Geninfo
         persongenInfo={person.generalinfo}
-         
         setPersongenInfo={updateGenInfo}
         personPic={person.profilepicture}
         updatePic={updatePic}
-      /> */}
+      />
 
-      {/* <AcademicInfo
+      <AcademicInfo
         personAcadInfo={person.academicBackground}
         updateAcadInfo={updateAcadinfo}
         setPersonAcadInfo={(newAcademicBackground) =>
@@ -83,7 +82,7 @@ export default function CvApp() {
             academicBackground: newAcademicBackground,
           }))
         }
-      ></AcademicInfo> */}
+      ></AcademicInfo>
     </>
   );
 }
