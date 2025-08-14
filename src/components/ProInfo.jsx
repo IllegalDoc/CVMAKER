@@ -4,6 +4,7 @@ export default function ProInfo({
   PersonProInfo,
   updateProInfo,
   setPersonProInfo,
+  onNext,
 }) {
   const [currentIndex, setCurrentIndex] = useState(0);
   const [isCurrentlyWorking, setWorking] = useState(false);
@@ -143,7 +144,15 @@ export default function ProInfo({
         >
           Add Another experience
         </button>
-        <button onClick={checkValidity}>Next</button>
+        <button
+          onClick={(e) => {
+            if (checkValidity(e)) {
+              onNext(e);
+            }
+          }}
+        >
+          Next
+        </button>
       </li>
     </ul>
   );

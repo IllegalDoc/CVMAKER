@@ -3,9 +3,12 @@ import { personBlank } from "./persondata.js";
 import Geninfo from "./Geninfo.jsx";
 import AcademicInfo from "./AcademicInfo.jsx";
 import ProInfo from "./ProInfo.jsx";
+import { motion, AnimatePresence } from "framer-motion";
+import ReviewInfo from "./ReviewInfo.jsx";
 
 export default function CvApp() {
   const [person, setPerson] = useState(personBlank);
+  const [step, setStep] = useState(0);
   console.log(person);
   function updateGenInfo(type, value) {
     setPerson((prevPerson) => ({
@@ -31,6 +34,7 @@ export default function CvApp() {
       }),
     }));
   }
+
   function updatePic(value) {
     setPerson((prevPerson) => ({
       ...prevPerson,
@@ -54,35 +58,59 @@ export default function CvApp() {
     }));
   }
 
-  return (
-    <>
-      <ProInfo
-        PersonProInfo={person.professionalBackground}
-        updateProInfo={updateProInfo}
-        setPersonProInfo={(newProfessionalBackground) =>
-          setPerson((prevPerson) => ({
-            ...prevPerson,
-            professionalBackground: newProfessionalBackground,
-          }))
-        }
-      />
-      <Geninfo
-        persongenInfo={person.generalinfo}
-        setPersongenInfo={updateGenInfo}
-        personPic={person.profilepicture}
-        updatePic={updatePic}
-      />
+  const variants = {
+    enter: { opacity: 0, x: 50 },
+    center: { opacity: 1, x: 0 },
+    exit: { opacity: 0, x: -50 },
+  };
 
-      <AcademicInfo
-        personAcadInfo={person.academicBackground}
-        updateAcadInfo={updateAcadinfo}
-        setPersonAcadInfo={(newAcademicBackground) =>
-          setPerson((prevPerson) => ({
-            ...prevPerson,
-            academicBackground: newAcademicBackground,
-          }))
-        }
-      ></AcademicInfo>
-    </>
+  const steps = [
+    <Geninfo
+      persongenInfo={person.generalinfo}
+      setPersongenInfo={updateGenInfo}
+      personPic={person.profilepicture}
+      updatePic={updatePic}
+      onNext={() => setStep(1)}
+    />,
+    <AcademicInfo
+      personAcadInfo={person.academicBackground}
+      updateAcadInfo={updateAcadinfo}
+      setPersonAcadInfo={(newAcad) =>
+        setPerson((prev) => ({ ...prev, academicBackground: newAcad }))
+      }
+      onNext={() => setStep(2)}
+    />,
+    <ProInfo
+      PersonProInfo={person.professionalBackground}
+      updateProInfo={updateProInfo}
+      setPersonProInfo={(newPro) =>
+        setPerson((prev) => ({ ...prev, professionalBackground: newPro }))
+      }
+      onNext={() => setStep(3)}
+    />,
+    <ReviewInfo
+      Person={person}
+      updateGeninfo={updateGenInfo}
+      updateAcadinfo={updateAcadinfo}
+      onNext={() => setStep(4)}
+    />,
+  ];
+
+  return (
+    <div style={{ position: "relative", width: "100%", minHeight: "300px" }}>
+      <AnimatePresence mode="wait">
+        <motion.div
+          key={step}
+          variants={variants}
+          initial="enter"
+          animate="center"
+          exit="exit"
+          transition={{ duration: 0.4 }}
+          style={{ position: "relative", width: "100%" }}
+        >
+          {steps[step]}
+        </motion.div>
+      </AnimatePresence>
+    </div>
   );
 }

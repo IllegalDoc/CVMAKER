@@ -5,6 +5,7 @@ export default function AcademicInfo({
   personAcadInfo,
   updateAcadInfo,
   setPersonAcadInfo,
+  onNext,
 }) {
   const [isCurrentlyStudying, setStudying] = useState(false);
   const [currentIndex, setCurrentIndex] = useState(0);
@@ -116,7 +117,15 @@ export default function AcademicInfo({
           >
             Add another Diploma
           </button>
-          <button onClick={checkValidity}>Next</button>
+          <button
+            onClick={(e) => {
+              if (checkValidity(e)) {
+                onNext(e);
+              }
+            }}
+          >
+            Next
+          </button>
         </li>
       )}
     </ul>

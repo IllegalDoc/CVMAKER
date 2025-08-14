@@ -8,17 +8,21 @@ export default function Geninfo({
   setPersongenInfo,
   personPic,
   updatePic,
+  onNext,
 }) {
   const cropperRef = useRef(null);
   const [selectedFile, setSelectedFile] = useState("");
   const [previewUrl, setPreviewUrl] = useState("");
+  const [ShowCropper, SetShowCropper] = useState(false);
   const handleFileChange = (e) => {
     const file = e.target.files[0];
     if (!file) return;
 
     setSelectedFile(file);
     setPreviewUrl(URL.createObjectURL(file));
+    SetShowCropper(true);
   };
+
   function checkValidity() {
     let isValid = true;
     if (persongenInfo.name.length < 3 || persongenInfo.name.length > 15) {
@@ -54,6 +58,7 @@ export default function Geninfo({
       document.querySelector(".address").reportValidity();
       isValid = false;
     }
+    return isValid;
   }
   return (
     <ul>
@@ -126,8 +131,7 @@ export default function Geninfo({
           id="picture"
           accept="image/*"
           onChange={(e) => {
-            handleFileChange(e),
-              (document.querySelector(".cropper").style.display = "block");
+            handleFileChange(e);
           }}
           className="picture"
         />
@@ -135,13 +139,15 @@ export default function Geninfo({
       <li>
         <button
           onClick={(e) => {
-            console.log(document.querySelector(".picture").value);
-            checkValidity(e);
+            e.preventDefault();
+            if (checkValidity(e)) {
+              onNext(e);
+            }
           }}
         >
           Next
         </button>
-        {previewUrl && (
+        {ShowCropper && previewUrl && (
           <Cropper
             className="cropper"
             src={previewUrl}
@@ -156,7 +162,7 @@ export default function Geninfo({
             ref={cropperRef}
           />
         )}
-        {previewUrl && (
+        {ShowCropper && previewUrl && (
           <button
             type="button"
             onClick={() => {
@@ -164,7 +170,7 @@ export default function Geninfo({
               if (cropper) {
                 cropper.getCroppedCanvas().toBlob((blob) => {
                   updatePic(blob);
-                  document.querySelector(".cropper").style.display = "none";
+                  SetShowCropper(false);
                 });
               }
             }}
