@@ -9,12 +9,14 @@ export default function ReviewInfo({
 }) {
   const [isEditing, setEdit] = useState(false);
   const [editId, seteditId] = useState(null);
+
   return (
     <div className="review">
       <div className="maintitle">
-        <h2>General Info</h2>
+        <h1>Review Info</h1>
       </div>
       <div className="Geninfo">
+        <h2>General Information</h2>
         <ul>
           {" "}
           <li>
@@ -183,6 +185,43 @@ export default function ReviewInfo({
             </div>
           </li>
         </ul>
+      </div>
+      <div className="acadInfo">
+        <h2>Academic Information :</h2>
+        <div>
+          <ul>
+            {Person.academicBackground.map((diploma, i) => (
+              <li key={i}>
+                <p>
+                  {" "}
+                  {i + 1 === 1 ? i + 1 + "st" : i + 1 + "nd"} Diploma :{" "}
+                  {diploma.title}
+                </p>
+                {isEditing && (
+                  <div className="modal">
+                    <div className="modal-content">
+                      <ul>
+                        <li></li>
+                        <li></li>
+                        <li></li>
+                        <li></li>
+                        <li></li>
+                        <li></li>
+                      </ul>
+                    </div>
+                  </div>
+                )}
+                <a
+                  onClick={(e) => {
+                    setEdit(true);
+                  }}
+                >
+                  Edit
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
       </div>
     </div>
   );
