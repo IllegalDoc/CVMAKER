@@ -1,5 +1,6 @@
-import { input, p } from "framer-motion/client";
+import { div, input, p } from "framer-motion/client";
 import { useState } from "react";
+import Background from "three/src/renderers/common/Background.js";
 
 export default function ReviewInfo({
   Person,
@@ -9,6 +10,20 @@ export default function ReviewInfo({
 }) {
   const [isEditing, setEdit] = useState(false);
   const [editId, seteditId] = useState(null);
+  const [academicBackgroundCopy, setAcademicBackgroundCopy] = useState({
+    DegreeType: "",
+    Level: "",
+    title: "",
+    Institution: "",
+    startYear: "",
+    endYear: "",
+  });
+  function saveValues(type, value) {
+    setAcademicBackgroundCopy((prevPerson) => ({
+      ...prevPerson,
+      [type]: value,
+    }));
+  }
 
   return (
     <div className="review">
@@ -169,7 +184,7 @@ export default function ReviewInfo({
                     }}
                   />
                 ) : (
-                  <p>{Person.generalinfo.phone}</p>
+                  <p>{Person.generalinfo.address}</p>
                 )}
               </div>
               <div>
@@ -201,12 +216,85 @@ export default function ReviewInfo({
                   <div className="modal">
                     <div className="modal-content">
                       <ul>
-                        <li></li>
-                        <li></li>
-                        <li></li>
-                        <li></li>
-                        <li></li>
-                        <li></li>
+                        <li>
+                          <p>Degree Type :</p>
+                          <input
+                            type="text"
+                            value={academicBackgroundCopy.DegreeType}
+                            onChange={(e) => {
+                              saveValues("DegreeType", e.target.value);
+                            }}
+                          />
+                        </li>
+                        <li>
+                          <p>Level :</p>{" "}
+                          <input
+                            type="text"
+                            value={academicBackgroundCopy.Level}
+                            onChange={(e) => {
+                              saveValues("Level", e.target.value);
+                            }}
+                          />
+                        </li>
+                        <li>
+                          <p>Title :</p>
+                          <input
+                            type="text"
+                            value={academicBackgroundCopy.title}
+                            onChange={(e) => {
+                              saveValues("title", e.target.value);
+                            }}
+                          />
+                        </li>
+                        <li>
+                          <p>Institution :</p>
+                          <input
+                            type="text"
+                            value={academicBackgroundCopy.Institution}
+                            onChange={(e) => {
+                              saveValues("Institution", e.target.value);
+                            }}
+                          />
+                        </li>
+                        <li>
+                          <p>Start Year :</p>
+                          <input
+                            type="text"
+                            value={academicBackgroundCopy.startYear}
+                            onChange={(e) => {
+                              saveValues("startYear", e.target.value);
+                            }}
+                          />
+                        </li>
+                        <li>
+                          <p>End Year :</p>
+                          <input
+                            type="text"
+                            value={academicBackgroundCopy.endYear}
+                            onChange={(e) => {
+                              saveValues("endYear", e.target.value);
+                            }}
+                          />
+                        </li>
+                        <li>
+                          <button
+                            onClick={(e) => {
+                              Object.keys(diploma).map((key) => {
+                                console.log(key);
+                                console.log(academicBackgroundCopy[key]);
+                                updateAcadinfo(
+                                  i,
+                                  key,
+                                  academicBackgroundCopy[key]
+                                );
+                              });
+
+                              setEdit(false);
+                            }}
+                          >
+                            Confirm
+                          </button>
+                        </li>
                       </ul>
                     </div>
                   </div>
@@ -214,6 +302,7 @@ export default function ReviewInfo({
                 <a
                   onClick={(e) => {
                     setEdit(true);
+                    seteditId(6);
                   }}
                 >
                   Edit
