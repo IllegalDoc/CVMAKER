@@ -5,55 +5,11 @@ export default function ProInfo({
   updateProInfo,
   setPersonProInfo,
   onNext,
+  checkValidity,
 }) {
   const [currentIndex, setCurrentIndex] = useState(0);
   const [isCurrentlyWorking, setWorking] = useState(false);
-  function checkValidity() {
-    let isValid = true;
-    if (
-      PersonProInfo[currentIndex].title.length < 3 ||
-      PersonProInfo[currentIndex].title.length > 25
-    ) {
-      const message = "Title too short or too long";
 
-      document.querySelector(".title").setCustomValidity(message);
-      document.querySelector(".title").reportValidity();
-      isValid = false;
-    }
-    if (
-      PersonProInfo[currentIndex].company.length < 3 ||
-      PersonProInfo[currentIndex].company.length > 25
-    ) {
-      const message = "Company name too short or too long";
-
-      document.querySelector(".company").setCustomValidity(message);
-      document.querySelector(".company").reportValidity();
-      isValid = false;
-    }
-    if (
-      PersonProInfo[currentIndex].startYear < 1960 ||
-      PersonProInfo[currentIndex].startYear > 2025
-    ) {
-      const message = "Please give a year between 1960 and 2025";
-
-      document.querySelector(".startYear").setCustomValidity(message);
-      document.querySelector(".startYear").reportValidity();
-      isValid = false;
-    }
-    if (
-      PersonProInfo[currentIndex].endYear < 1960 ||
-      PersonProInfo[currentIndex].endYear > 2025
-    ) {
-      if (!isCurrentlyWorking) {
-        const message = "Please give a year between 1960 and 2025";
-        console.log(isCurrentlyWorking);
-        document.querySelector(".endYear").setCustomValidity(message);
-        document.querySelector(".endYear").reportValidity();
-        isValid = false;
-      }
-    }
-    return isValid;
-  }
   function addNewExperience() {
     if (PersonProInfo.length < 3) {
       setPersonProInfo([
@@ -137,7 +93,13 @@ export default function ProInfo({
         <button
           disabled={PersonProInfo.length >= 3}
           onClick={(e) => {
-            if (checkValidity(e)) {
+            if (
+              checkValidity(
+                "Professional",
+                PersonProInfo[currentIndex],
+                isCurrentlyWorking
+              )
+            ) {
               addNewExperience(e);
             }
           }}
@@ -146,7 +108,13 @@ export default function ProInfo({
         </button>
         <button
           onClick={(e) => {
-            if (checkValidity(e)) {
+            if (
+              checkValidity(
+                "Professional",
+                PersonProInfo[currentIndex],
+                isCurrentlyWorking
+              )
+            ) {
               onNext(e);
             }
           }}

@@ -5,7 +5,7 @@ import AcademicInfo from "./AcademicInfo.jsx";
 import ProInfo from "./ProInfo.jsx";
 import { motion, AnimatePresence } from "framer-motion";
 import ReviewInfo from "./ReviewInfo.jsx";
-
+import checkValidity from "./checkValidity.js";
 export default function CvApp() {
   const [person, setPerson] = useState(personBlank);
   const [step, setStep] = useState(0);
@@ -70,6 +70,7 @@ export default function CvApp() {
       setPersongenInfo={updateGenInfo}
       personPic={person.profilepicture}
       updatePic={updatePic}
+      checkValidity={checkValidity}
       onNext={() => setStep(1)}
     />,
     <AcademicInfo
@@ -78,6 +79,7 @@ export default function CvApp() {
       setPersonAcadInfo={(newAcad) =>
         setPerson((prev) => ({ ...prev, academicBackground: newAcad }))
       }
+      checkValidity={checkValidity}
       onNext={() => setStep(2)}
     />,
     <ProInfo
@@ -86,12 +88,15 @@ export default function CvApp() {
       setPersonProInfo={(newPro) =>
         setPerson((prev) => ({ ...prev, professionalBackground: newPro }))
       }
+      checkValidity={checkValidity}
       onNext={() => setStep(3)}
     />,
     <ReviewInfo
       Person={person}
       updateGeninfo={updateGenInfo}
       updateAcadinfo={updateAcadinfo}
+      checkValidity={checkValidity}
+      updateProinfo={updateProInfo}
       onNext={() => setStep(4)}
     />,
   ];

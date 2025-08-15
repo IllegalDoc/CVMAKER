@@ -7,9 +7,18 @@ export default function ReviewInfo({
   onNext,
   updateGeninfo,
   updateAcadinfo,
+  checkValidity,
+  updateProinfo,
 }) {
+  const [editIndex, setEditIndex] = useState(null);
   const [isEditing, setEdit] = useState(false);
   const [editId, seteditId] = useState(null);
+  const [professionalBackgroundCopy, setProfessionalBackgroundCopy] = useState({
+    title: "",
+    company: "",
+    startYear: "",
+    endYear: "",
+  });
   const [academicBackgroundCopy, setAcademicBackgroundCopy] = useState({
     DegreeType: "",
     Level: "",
@@ -18,6 +27,12 @@ export default function ReviewInfo({
     startYear: "",
     endYear: "",
   });
+  function saveValuesPRO(type, value) {
+    setProfessionalBackgroundCopy((prevPerson) => ({
+      ...prevPerson,
+      [type]: value,
+    }));
+  }
   function saveValues(type, value) {
     setAcademicBackgroundCopy((prevPerson) => ({
       ...prevPerson,
@@ -35,7 +50,7 @@ export default function ReviewInfo({
         <ul>
           {" "}
           <li>
-            <div className="name">
+            <div className="namediv">
               <div>
                 <p>Name :</p>
               </div>
@@ -43,6 +58,7 @@ export default function ReviewInfo({
                 {isEditing && editId === 1 ? (
                   <input
                     type="text"
+                    className="name"
                     value={Person.generalinfo.name}
                     onChange={(e) => {
                       updateGeninfo("name", e.target.value);
@@ -68,7 +84,7 @@ export default function ReviewInfo({
             </div>
           </li>
           <li>
-            <div className="lastname">
+            <div className="lastnamediv">
               <div>
                 <p>Last name :</p>
               </div>
@@ -76,6 +92,7 @@ export default function ReviewInfo({
                 {isEditing && editId === 2 ? (
                   <input
                     type="text"
+                    className="lastname"
                     value={Person.generalinfo.lastname}
                     onChange={(e) => {
                       updateGeninfo("lastname", e.target.value);
@@ -101,7 +118,7 @@ export default function ReviewInfo({
             </div>
           </li>
           <li>
-            <div className="age">
+            <div className="agediv">
               <div>
                 <p>Age :</p>
               </div>
@@ -109,6 +126,7 @@ export default function ReviewInfo({
                 {isEditing && editId === 3 ? (
                   <input
                     type="text"
+                    className="age"
                     value={Person.generalinfo.lastname}
                     onChange={(e) => {
                       updateGeninfo("age", e.target.value);
@@ -134,13 +152,14 @@ export default function ReviewInfo({
             </div>
           </li>
           <li>
-            <div className="phone">
+            <div className="phonediv">
               <div>
                 <p>Phone :</p>
               </div>
               <div>
                 {isEditing && editId === 4 ? (
                   <input
+                    className="phone"
                     type="text"
                     value={Person.generalinfo.phone}
                     onChange={(e) => {
@@ -167,7 +186,7 @@ export default function ReviewInfo({
             </div>
           </li>
           <li>
-            <div className="address">
+            <div className="addressdiv">
               <div>
                 <p>Address :</p>
               </div>
@@ -175,6 +194,7 @@ export default function ReviewInfo({
                 {isEditing && editId === 5 ? (
                   <input
                     type="text"
+                    className="address"
                     value={Person.generalinfo.address}
                     onChange={(e) => {
                       updateGeninfo("address", e.target.value);
@@ -212,33 +232,69 @@ export default function ReviewInfo({
                   {i + 1 === 1 ? i + 1 + "st" : i + 1 + "nd"} Diploma :{" "}
                   {diploma.title}
                 </p>
-                {isEditing && (
+                {isEditing && editIndex === i && editId == 6 && (
                   <div className="modal">
                     <div className="modal-content">
                       <ul>
                         <li>
                           <p>Degree Type :</p>
-                          <input
-                            type="text"
+                          <select
+                            name="DegreeType"
+                            id="DegreeType"
                             value={academicBackgroundCopy.DegreeType}
                             onChange={(e) => {
                               saveValues("DegreeType", e.target.value);
                             }}
-                          />
+                          >
+                            <option value="Academic">Academic</option>
+                            <option value="Professional">Professional</option>
+                            <option value="Certificate">Certificate</option>
+                          </select>
                         </li>
-                        <li>
-                          <p>Level :</p>{" "}
-                          <input
-                            type="text"
-                            value={academicBackgroundCopy.Level}
-                            onChange={(e) => {
-                              saveValues("Level", e.target.value);
-                            }}
-                          />
-                        </li>
+
+                        {academicBackgroundCopy.DegreeType === "Academic" ? (
+                          <li>
+                            <label htmlFor="degree">Degree level :</label>
+                            <select
+                              className="degree"
+                              name="degree"
+                              id="degree"
+                              value={academicBackgroundCopy.Level}
+                              onChange={(e) => {
+                                saveValues("Level", e.target.value);
+                              }}
+                            >
+                              <option value="Bachelor">Bachelor Degree</option>
+                              <option value="Master">Master's Degree</option>
+                              <option value="PhD">PhD</option>
+                            </select>
+                          </li>
+                        ) : academicBackgroundCopy.DegreeType ===
+                          "Professional" ? (
+                          <li>
+                            <label htmlFor="degree">Degree level :</label>
+                            <select
+                              className="degree"
+                              name="degree"
+                              id="degree"
+                              value={academicBackgroundCopy.Level}
+                              onChange={(e) => {
+                                saveValues("Level", e.target.value);
+                              }}
+                            >
+                              <option value="Pro-Bachelor">
+                                Professional Bachelors
+                              </option>
+                              <option value="Pro-Master">
+                                Professional Masters
+                              </option>
+                            </select>
+                          </li>
+                        ) : null}
                         <li>
                           <p>Title :</p>
                           <input
+                            className="title"
                             type="text"
                             value={academicBackgroundCopy.title}
                             onChange={(e) => {
@@ -250,6 +306,7 @@ export default function ReviewInfo({
                           <p>Institution :</p>
                           <input
                             type="text"
+                            className="institution"
                             value={academicBackgroundCopy.Institution}
                             onChange={(e) => {
                               saveValues("Institution", e.target.value);
@@ -260,6 +317,7 @@ export default function ReviewInfo({
                           <p>Start Year :</p>
                           <input
                             type="text"
+                            className="startYear"
                             value={academicBackgroundCopy.startYear}
                             onChange={(e) => {
                               saveValues("startYear", e.target.value);
@@ -269,6 +327,7 @@ export default function ReviewInfo({
                         <li>
                           <p>End Year :</p>
                           <input
+                            className="endYear"
                             type="text"
                             value={academicBackgroundCopy.endYear}
                             onChange={(e) => {
@@ -277,23 +336,41 @@ export default function ReviewInfo({
                           />
                         </li>
                         <li>
-                          <button
-                            onClick={(e) => {
-                              Object.keys(diploma).map((key) => {
-                                console.log(key);
-                                console.log(academicBackgroundCopy[key]);
-                                updateAcadinfo(
-                                  i,
-                                  key,
-                                  academicBackgroundCopy[key]
+                          <div>
+                            <button
+                              onClick={(e) => {
+                                checkValidity(
+                                  "Academic",
+                                  academicBackgroundCopy,
+                                  true
                                 );
-                              });
+                                Object.keys(diploma).forEach((key) => {
+                                  let value = academicBackgroundCopy[key];
+                                  if (
+                                    key === "Level" &&
+                                    academicBackgroundCopy.DegreeType ===
+                                      "Certificate"
+                                  ) {
+                                    value = "";
+                                  }
+                                  updateAcadinfo(i, key, value);
+                                });
 
-                              setEdit(false);
-                            }}
-                          >
-                            Confirm
-                          </button>
+                                setEdit(false);
+                              }}
+                            >
+                              Confirm
+                            </button>
+                          </div>
+                          <div>
+                            <button
+                              onClick={(e) => {
+                                setEdit(false);
+                              }}
+                            >
+                              Cancel
+                            </button>
+                          </div>
                         </li>
                       </ul>
                     </div>
@@ -303,6 +380,119 @@ export default function ReviewInfo({
                   onClick={(e) => {
                     setEdit(true);
                     seteditId(6);
+                    setEditIndex(i);
+                    setAcademicBackgroundCopy({ ...diploma });
+                  }}
+                >
+                  Edit
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </div>
+      <div className="ProfessionalInfo">
+        <h2>Professional Information :</h2>
+        <div>
+          <ul>
+            {Person.professionalBackground.map((experience, i) => (
+              <li key={i}>
+                <p>
+                  {" "}
+                  {i + 1 === 1 ? i + 1 + "st" : i + 1 + "nd"} Work Experience :{" "}
+                  {experience.title}
+                </p>
+                {isEditing && editIndex === i && editId === 7 && (
+                  <div className="modal">
+                    <div className="modal-content">
+                      <ul>
+                        <li>
+                          <p>Title :</p>
+                          <input
+                            className="title"
+                            type="text"
+                            value={professionalBackgroundCopy.title}
+                            onChange={(e) => {
+                              saveValuesPRO("title", e.target.value);
+                            }}
+                          />
+                        </li>
+                        <li>
+                          <p>Company :</p>
+                          <input
+                            type="text"
+                            className="company"
+                            value={professionalBackgroundCopy.company}
+                            onChange={(e) => {
+                              saveValuesPRO("company", e.target.value);
+                            }}
+                          />
+                        </li>
+                        <li>
+                          <p>Start Year :</p>
+                          <input
+                            type="text"
+                            className="startYear"
+                            value={professionalBackgroundCopy.startYear}
+                            onChange={(e) => {
+                              saveValuesPRO("startYear", e.target.value);
+                            }}
+                          />
+                        </li>
+                        <li>
+                          <p>End Year :</p>
+                          <input
+                            type="text"
+                            className="endYear"
+                            value={professionalBackgroundCopy.endYear}
+                            onChange={(e) => {
+                              saveValuesPRO("endYear", e.target.value);
+                            }}
+                          />
+                        </li>
+                        <li>
+                          <div>
+                            <button
+                              onClick={() => {
+                                checkValidity(
+                                  "Professional",
+                                  professionalBackgroundCopy,
+                                  true
+                                );
+                                Object.keys(experience).forEach((key) => {
+                                  updateAcadinfo(
+                                    i,
+                                    key,
+                                    professionalBackgroundCopy[key]
+                                  );
+                                });
+
+                                setEdit(false);
+                              }}
+                            >
+                              Confirm
+                            </button>
+                          </div>
+                          <div>
+                            <button
+                              onClick={(e) => {
+                                setEdit(false);
+                              }}
+                            >
+                              Cancel
+                            </button>
+                          </div>
+                        </li>
+                      </ul>
+                    </div>
+                  </div>
+                )}
+                <a
+                  onClick={(e) => {
+                    setEdit(true);
+                    seteditId(7);
+                    setEditIndex(i);
+                    setProfessionalBackgroundCopy({ ...experience });
                   }}
                 >
                   Edit

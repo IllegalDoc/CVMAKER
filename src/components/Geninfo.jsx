@@ -9,6 +9,7 @@ export default function Geninfo({
   personPic,
   updatePic,
   onNext,
+  checkValidity,
 }) {
   const cropperRef = useRef(null);
   const [selectedFile, setSelectedFile] = useState("");
@@ -23,43 +24,6 @@ export default function Geninfo({
     SetShowCropper(true);
   };
 
-  function checkValidity() {
-    let isValid = true;
-    if (persongenInfo.name.length < 3 || persongenInfo.name.length > 15) {
-      const message = "Name too short or too long ";
-      document.querySelector(".name").setCustomValidity(message);
-      document.querySelector(".name").reportValidity();
-      isValid = false;
-    }
-    if (
-      persongenInfo.lastname.length < 3 ||
-      persongenInfo.lastname.length > 15
-    ) {
-      const message = "Name too short or too long ";
-      document.querySelector(".lastname").setCustomValidity(message);
-      document.querySelector(".lastname").reportValidity();
-      isValid = false;
-    }
-    if (persongenInfo.age < 15 || persongenInfo.age > 110) {
-      const message = "Correct your Age please.";
-      document.querySelector(".age").setCustomValidity(message);
-      document.querySelector(".age").reportValidity();
-      isValid = false;
-    }
-    if (persongenInfo.phone.length > 12 || persongenInfo.phone.length < 8) {
-      const message = "Phone number Too long or too short";
-      document.querySelector(".phone").setCustomValidity(message);
-      document.querySelector(".phone").reportValidity();
-      isValid = false;
-    }
-    if (persongenInfo.address.length > 30 || persongenInfo.address.length < 7) {
-      const message = "Wrong Address";
-      document.querySelector(".address").setCustomValidity(message);
-      document.querySelector(".address").reportValidity();
-      isValid = false;
-    }
-    return isValid;
-  }
   return (
     <ul>
       <li>
@@ -140,7 +104,7 @@ export default function Geninfo({
         <button
           onClick={(e) => {
             e.preventDefault();
-            if (checkValidity(e)) {
+            if (checkValidity("General", persongenInfo)) {
               onNext(e);
             }
           }}
